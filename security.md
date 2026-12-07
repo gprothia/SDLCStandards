@@ -14,6 +14,14 @@ cannot merge while the check fails.
   in the PR build job. (The test-runner image only runs inside test sandboxes; SEC-4 still
   applies to it.)
 
+## Code review by CodeMender
+- SEC-13. Every change is reviewed by **CodeMender**, Google's AI code-security agent, before it
+  merges: no **CRITICAL** or **HIGH** finding in the code a change touches. Findings in code the
+  change doesn't touch are reported, not blocking. The agent runs a diff scan before every pull
+  request (DEL-3), and CI scans every pull request again. Every fix CodeMender proposes is
+  reviewed and merged by a person; it never commits to a branch on its own.
+  Blocks: the `codemender` check, once the product repo turns it on (`CODEMENDER_ENABLED`).
+
 ## Containers
 - SEC-4. Every image: starts from a base image with an explicit version (never `latest` or no
   tag), runs as a **non-root** user, never `ADD`s from a URL, and sets no secret in `ENV`.
@@ -24,7 +32,8 @@ cannot merge while the check fails.
   security, hard-coded passwords, or HTTP calls without a timeout.
   Blocks: ruff security rules `S` (`checks/ruff.toml`).
 - SEC-6. All input is validated at the API edge by pydantic models; invalid input gets `422`
-  with the field named (API-2).
+  with the field named (API-2). SQL is never built from input: values go in as query
+  parameters only (CODE-10).
 - SEC-7. Test-only endpoints live under `/test/...`, exist only when `ENABLE_TEST_HOOKS=true`
   (off by default), are hidden from the API schema, and are never on in UAT or production.
 

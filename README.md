@@ -15,8 +15,8 @@ requests and checks quote.
 | [aaa.md](aaa.md) | AAA-1..11 | Sign-in, roles, audit events | Security |
 | [api.md](api.md) | API-1..6 | Paths, errors, status codes, request IDs | Architecture |
 | [logging.md](logging.md) | LOG-1..6 | Structured logs, masking personal data | SRE |
-| [coding.md](coding.md) | CODE-1..9 | Stack, **approved libraries**, layout, style | Architecture |
-| [security.md](security.md) | SEC-1..12 | Secrets, vulnerabilities, containers, code, web, pipeline | Security |
+| [coding.md](coding.md) | CODE-1..12 | Stack, **approved libraries**, layout, data (PostgreSQL), style | Architecture |
+| [security.md](security.md) | SEC-1..13 | Secrets, vulnerabilities, CodeMender review, containers, code, web, pipeline | Security |
 | [testing.md](testing.md) | TEST-1..8 | Test per criterion, conventions, regression | Quality |
 | [delivery.md](delivery.md) | DEL-1..7 | Branches, gates before a PR, review, environments | Engineering |
 | [release.md](release.md) | REL-1..7 | SLOs, standard changes, canary, approvals | SRE |
@@ -37,6 +37,7 @@ requests and checks quote.
 | `ruff` with `checks/ruff.toml` | CODE-4, CODE-8, SEC-1, SEC-5 | locally, CI |
 | Trivy: secrets, dependency vulnerabilities, Dockerfiles | SEC-1, SEC-2, SEC-4 | CI (locally if installed) |
 | Trivy: container images, before they are pushed | SEC-3 | CI |
+| CodeMender diff scan (finds, validates and proposes fixes) | SEC-13 | the agent before a PR; CI on every PR |
 | Baseline spec tests (security headers, cookie flags) | SEC-8, SEC-9 | every test run |
 
 `checks/all.sh` runs everything that doesn't need the cloud, in one command.

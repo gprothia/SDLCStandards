@@ -25,6 +25,19 @@ the merge on failure.
 - CODE-7. Errors go through one error type that produces the API-2 body. Stack traces and
   internal messages never reach a caller.
 
+## Data
+- CODE-10. Services store data in **PostgreSQL**, through **psycopg** (version 3) with
+  parameterised queries (`%s` placeholders). Never build SQL with f-strings, `+` or `%` on
+  strings, even for "safe" values; table and column names are never taken from input.
+  ruff rule `S608` flags SQL built from strings.
+- CODE-11. The database schema lives in numbered migration files,
+  `services/<name>/migrations/NNN_<what>.sql`, applied in order at start-up. A migration is
+  never edited after it merges; a change is a new file. Each migration can run twice safely
+  (`CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`).
+- CODE-12. The connection comes from `DATABASE_URL` only (CODE-6). The password lives in
+  Secret Manager, or comes from Cloud SQL IAM sign-in; never in code, images or manifests.
+  Without `DATABASE_URL`, a service may fall back to in-memory storage for local runs only.
+
 ## Style
 - CODE-8. Python: `ruff format` and `ruff check`, with the settings in `checks/ruff.toml`
   (style, likely bugs, import order, security rules `S`, banned imports). TypeScript tests:
@@ -46,6 +59,8 @@ python  python-multipart   HTML form posts in FastAPI
 python  jinja2             HTML templates with automatic escaping (SEC-10)
 python  google-auth        Google Cloud identity tokens (service-to-service calls)
 python  requests           ONLY as google-auth's transport; never imported by our code (CODE-4)
+python  psycopg            PostgreSQL driver, parameterised queries only (CODE-10)
+python  psycopg-binary     psycopg's bundled C library (installed with psycopg[binary])
 python  pytest             test runner (TEST-2)
 npm     @playwright/test   UI tests (TEST-3)
 npm     typescript         UI tests are TypeScript

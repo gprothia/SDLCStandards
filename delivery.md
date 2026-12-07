@@ -10,9 +10,11 @@ proves.
 - DEL-3. Gates before a pull request, in order:
   1. `standards/checks/all.sh` passes (spec format, traceability, approved libraries,
      Dockerfiles, style and code security).
-  2. Both test suites pass against the app running locally.
-  3. Everything is committed.
-  4. All tests pass in the branch's own GKE sandbox, for that exact commit.
+  2. CodeMender's diff scan of the change has no CRITICAL or HIGH finding (SEC-13), where the
+     developer has the CodeMender plugin installed; CI repeats it either way.
+  3. Both test suites pass against the app running locally.
+  4. Everything is committed.
+  5. All tests pass in the branch's own GKE sandbox, for that exact commit.
 - DEL-4. The pull request follows `.github/pull_request_template.md`: the spec, `Closes #<issue>`,
   the criteria covered and the sandbox result. CI then repeats every check independently, in
   a fresh PR sandbox. A person reviews the spec diff first, then the tests, then the code.
