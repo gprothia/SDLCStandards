@@ -37,6 +37,13 @@ the merge on failure.
 - CODE-12. The connection comes from `DATABASE_URL` only (CODE-6). The password lives in
   Secret Manager, or comes from Cloud SQL IAM sign-in; never in code, images or manifests.
   Without `DATABASE_URL`, a service may fall back to in-memory storage for local runs only.
+- CODE-13. Each environment has its own database: UAT and production share **structure**,
+  never data. Structure changes only through migrations (CODE-11), applied by the same image in
+  UAT first and then in production. During a canary the old and new code share one database,
+  so every migration is backward compatible: add tables and columns (nullable or with a
+  default); remove or rename only in a later release, once no running code uses them
+  ("expand, then contract"). After every release CI compares the two databases' migrations and
+  table structure, and fails if they differ.
 
 ## Style
 - CODE-8. Python: `ruff format` and `ruff check`, with the settings in `checks/ruff.toml`
